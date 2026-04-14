@@ -35,7 +35,7 @@ async def login(request: LoginRequest):
         raise HTTPException(status_code=404, detail="User not found in users table")
 
     user = user_result.data[0]
-
+    #authentication successful, create JWT token
     # Create JWT token in a thread (optional)
     token = await asyncio.to_thread(jwt.encode, {
         "user_id": user["user_id"],
